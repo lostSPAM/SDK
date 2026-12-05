@@ -1,0 +1,13 @@
+{
+  "name": "lostspam/php-sdk-local",
+  "description": "LostSpam API v2 SDK for PHP 7.4 through PHP 8.6",
+  "type": "library",
+  "require": {
+    "php": ">=7.4 <8.7",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "classmap": ["LostSpamClient.php"]
+  }
+}
