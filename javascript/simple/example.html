@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LostSpam JavaScript simple example</title>
+</head>
+<body>
+<button id="check" type="button">Send test check</button>
+<pre id="result">Replace the placeholders inside lostspam.js first.</pre>
+<script type="module">
+import {lostspam} from './lostspam.js';
+
+document.querySelector('#check').addEventListener('click', async () => {
+    const output = document.querySelector('#result');
+    try {
+        const result = await lostspam({
+            request_id: crypto.randomUUID(),
+            domain: 'example.com',
+            form_id: 'contact',
+            fields: {email: 'john@example.com', message: 'Hello from the browser simple example.'},
+            sender_email: 'john@example.com',
+            message: 'Hello from the browser simple example.',
+            source: 'javascript-simple-example'
+        });
+        output.textContent = JSON.stringify(result, null, 2);
+    } catch (error) {
+        output.textContent = error instanceof Error ? error.message : String(error);
+    }
+});
+</script>
+</body>
+</html>
