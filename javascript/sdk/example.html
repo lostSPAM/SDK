@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LostSpam JavaScript SDK example</title>
+</head>
+<body>
+<button id="check" type="button">Activate and check</button>
+<pre id="result">Use a server-side SDK when the activation key must remain secret.</pre>
+<script type="module">
+import {LostSpamClient} from './lostspam.js';
+
+document.querySelector('#check').addEventListener('click', async () => {
+    const output = document.querySelector('#result');
+    const client = new LostSpamClient();
+    try {
+        await client.activateClient({
+            activation_key: 'YOUR_ACTIVATION_KEY',
+            client_type: 'custom',
+            client_name: 'Browser SDK example',
+            device_id: 'YOUR_STABLE_INSTALLATION_ID',
+            domain: 'example.com'
+        });
+        const result = await client.checkForm({
+            request_id: crypto.randomUUID(),
+            domain: 'example.com',
+            form_id: 'contact',
+            fields: {email: 'john@example.com', message: 'Hello from the browser SDK example.'},
+            sender_email: 'john@example.com',
+            message: 'Hello from the browser SDK example.',
+            source: 'javascript-sdk-example'
+        });
+        output.textContent = JSON.stringify(result, null, 2);
+    } catch (error) {
+        output.textContent = error instanceof Error ? error.message : String(error);
+    }
+});
+</script>
+</body>
+</html>
